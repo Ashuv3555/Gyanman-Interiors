@@ -181,4 +181,22 @@ class SettingController extends Controller
 
         return back()->with('success', 'Navigation & footer updated.');
     }
+
+    /** About page content */
+    public function editAbout()
+    {
+        $content = SiteSetting::get('about', 'content', '');
+        return view('admin.settings.about', compact('content'));
+    }
+
+    public function updateAbout(Request $request)
+    {
+        $data = $request->validate([
+            'content' => ['required', 'string'],
+        ]);
+
+        SiteSetting::set('about', 'content', $data['content']);
+
+        return back()->with('success', 'About page content updated.');
+    }
 }

@@ -125,5 +125,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'editor'])->group(fu
         Route::put('settings/whatsapp', [SettingController::class, 'updateWhatsapp'])->name('settings.whatsapp.update');
         Route::get('settings/navigation', [SettingController::class, 'editNavigation'])->name('settings.navigation');
         Route::put('settings/navigation', [SettingController::class, 'updateNavigation'])->name('settings.navigation.update');
+        Route::get('settings/about', [SettingController::class, 'editAbout'])->name('settings.about');
+        Route::put('settings/about', [SettingController::class, 'updateAbout'])->name('settings.about.update');
     });
 });

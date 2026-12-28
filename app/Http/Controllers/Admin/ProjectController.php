@@ -23,13 +23,19 @@ class ProjectController extends Controller
         return view('admin.projects.form', ['project' => new Project(), 'categories' => $categories]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request, MediaService $media)
     {
         $data = $this->validateData($request);
         $data['slug'] = Str::slug($data['title']) . '-' . Str::random(4);
         $data['is_published'] = $request->boolean('is_published');
         $data['is_featured'] = $request->boolean('is_featured');
         $data['sort_order'] = Project::max('sort_order') + 1;
+
+        // Cover image upload
+        if ($request->hasFile('cover_image')) {
+            $asset = $media->upload($request->file('cover_image'), 'projects');
+            $data['cover_image_id'] = $asset->id;
+        }
 
         Project::create($data);
         return redirect()->route('admin.projects.index')->with('success', 'Project created.');
@@ -41,11 +47,26 @@ class ProjectController extends Controller
         return view('admin.projects.form', compact('project', 'categories'));
     }
 
-    public function update(Request $request, Project $project)
+    public function update(Request $request, Project $project, MediaService $media)
     {
         $data = $this->validateData($request);
         $data['is_published'] = $request->boolean('is_published');
         $data['is_featured'] = $request->boolean('is_featured');
+
+        // Cover image upload — replace existing if new one uploaded
+        if ($request->hasFile('cover_image')) {
+            $asset = $media->upload($request->file('cover_image'), 'projects');
+            $data['cover_image_id'] = $asset->id;
+
+            // Delete old cover image asset if exists
+            if ($project->cover_image_id) {
+                $oldAsset = \App\Models\MediaAsset::find($project->cover_image_id);
+                if ($oldAsset) {
+                    $media->delete($oldAsset);
+                }
+            }
+        }
+
         $project->update($data);
         return redirect()->route('admin.projects.index')->with('success', 'Project updated.');
     }

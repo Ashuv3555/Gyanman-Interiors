@@ -12,7 +12,7 @@
         <a href="{{ route('admin.projects.index') }}" class="btn-admin btn-ghost-admin">Back to List</a>
     </div>
 
-    <form method="POST" action="{{ $project->exists ? route('admin.projects.update', $project) : route('admin.projects.store') }}">
+    <form method="POST" action="{{ $project->exists ? route('admin.projects.update', $project) : route('admin.projects.store') }}" enctype="multipart/form-data">
         @csrf
         @if($project->exists) @method('PUT') @endif
 
@@ -57,6 +57,19 @@
         <div class="form-field" style="margin-bottom:1rem">
             <label>Brief / Description</label>
             <textarea name="brief" rows="3">{{ old('brief', $project->brief) }}</textarea>
+        </div>
+
+        <div class="form-field" style="margin-bottom:1rem">
+            <label>Cover Image (upload photo)</label>
+            <input type="file" name="cover_image" accept="image/*">
+            @if($project->exists && $project->cover_image_id)
+                <div style="margin-top:0.5rem">
+                    <img src="{{ asset('storage/' . $project->coverImage->path) }}" alt="Current cover" style="max-width:200px;max-height:150px;object-fit:cover;border:1px solid var(--border);border-radius:8px">
+                    <p class="hint" style="margin-top:0.4rem;font-size:0.75rem">Current cover image. Upload a new one to replace.</p>
+                </div>
+            @else
+                <div class="hint" style="margin-top:0.4rem;font-size:0.75rem">Upload a cover photo. If empty, a category default image is shown.</div>
+            @endif
         </div>
 
         <div class="form-field" style="margin-bottom:1rem">

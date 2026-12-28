@@ -40,8 +40,9 @@ class ContactFormController extends Controller
         $message = $this->whatsapp->consultationMessage($validated);
         $redirectUrl = 'https://wa.me/' . preg_replace('/\D+/', '', \App\Models\SiteSetting::get('whatsapp', 'number', '919670309308')) . '?text=' . urlencode($message);
 
-        // Optional: log the lead for audit (toggleable via settings)
+        // Log the lead for audit (toggleable via settings)
         $logLeads = (bool) \App\Models\SiteSetting::get('whatsapp', 'log_leads', true);
+        $leadSaved = false;
         if ($logLeads) {
             try {
                 ConsultationLead::create([
@@ -59,13 +60,16 @@ class ContactFormController extends Controller
                     'ip_address' => $request->ip(),
                     'user_agent' => substr((string) $request->userAgent(), 0, 500),
                 ]);
+                $leadSaved = true;
             } catch (\Throwable $e) {
                 Log::warning('Lead logging failed: ' . $e->getMessage());
+                // Do not block WhatsApp redirect if lead logging fails
             }
         }
 
         return response()->json([
             'success' => true,
+            'lead_saved' => $leadSaved,
             'redirect_url' => $redirectUrl,
         ]);
     }
