@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\LeadController;
+use App\Http\Controllers\Admin\PageBuilderController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\ProcessPhaseController;
 use App\Http\Controllers\Admin\ProjectCategoryController;
@@ -127,5 +128,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'editor'])->group(fu
         Route::put('settings/navigation', [SettingController::class, 'updateNavigation'])->name('settings.navigation.update');
         Route::get('settings/about', [SettingController::class, 'editAbout'])->name('settings.about');
         Route::put('settings/about', [SettingController::class, 'updateAbout'])->name('settings.about.update');
+
+        // Page Builder — edit every page section (text, font, size, color)
+        Route::get('pages', [PageBuilderController::class, 'index'])->name('pages.index');
+        Route::get('pages/sections/{section}/edit', [PageBuilderController::class, 'edit'])->name('pages.sections.edit');
+        Route::put('pages/sections/{section}', [PageBuilderController::class, 'update'])->name('pages.sections.update');
+        Route::delete('pages/sections/{section}', [PageBuilderController::class, 'destroy'])->name('pages.sections.destroy');
     });
 });

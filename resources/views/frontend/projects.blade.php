@@ -9,13 +9,13 @@
 
 <section class="page-header">
     <div class="tint tint-3"></div><div class="fade"></div>
-    <div class="container page-header-content">
+    <div class="container page-header-content" @include('components.section-styles', ['section' => $hero])>
         <div class="hero-badge reveal" style="justify-content:center">
             <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="1" opacity="0.3" fill="none"/><path d="M32 18A14 14 0 0 0 18 32A14 14 0 0 0 32 46H40V34H26" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="22" width="4" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" rx="2"/></svg>
             <span>{{ strtoupper($brand['name']) }}</span>
         </div>
-        <h1 class="reveal">{{ $hero->title ?? 'Our Projects' }}</h1>
-        <p class="reveal">{{ $hero->subtitle ?? '' }}</p>
+        <h1 class="reveal">{{ $hero->payload['title'] ?? $hero->title ?? 'Our Projects' }}</h1>
+        <p class="reveal">{{ $hero->payload['subtitle'] ?? $hero->subtitle ?? '' }}</p>
     </div>
 </section>
 
