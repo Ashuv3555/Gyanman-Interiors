@@ -37,6 +37,9 @@ class AppServiceProvider extends ServiceProvider
                 'footerCol2' => NavigationItem::active()->location('footer_col_2')->get(),
                 'footerCol3' => NavigationItem::active()->location('footer_col_3')->get(),
                 'footerConfig' => $settings->footer(),
+            'logoLight' => \App\Models\SiteSetting::get('brand', 'logo_light', ''),
+            'logoDark' => \App\Models\SiteSetting::get('brand', 'logo_dark', ''),
+            'faviconPath' => \App\Models\SiteSetting::get('brand', 'favicon', ''),
             ]);
         });
     }

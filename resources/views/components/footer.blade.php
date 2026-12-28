@@ -11,11 +11,15 @@
             {{-- Column 1: Brand --}}
             <div class="footer-brand">
                 <div style="display:flex;align-items:center;gap:0.625rem;margin-bottom:1.5rem">
-                    <svg width="36" height="36" viewBox="0 0 64 64" fill="none" style="color:#fff">
-                        <circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="1" opacity="0.3" fill="none"/>
-                        <path d="M32 18A14 14 0 0 0 18 32A14 14 0 0 0 32 46H40V34H26" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                        <rect x="44" y="22" width="4" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" rx="2"/>
-                    </svg>
+                    @if($logoDark)
+                        <img src="{{ asset('storage/' . $logoDark) }}" alt="{{ $brand['name'] }} logo" width="36" height="36">
+                    @else
+                        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" style="color:#fff">
+                            <circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="1" opacity="0.3" fill="none"/>
+                            <path d="M32 18A14 14 0 0 0 18 32A14 14 0 0 0 32 46H40V34H26" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="44" y="22" width="4" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" rx="2"/>
+                        </svg>
+                    @endif
                     <span style="font-family:var(--font-display);font-weight:600;font-size:0.9rem;letter-spacing:0.2em;text-transform:uppercase;color:#fff">{{ strtoupper($brand['name']) }}</span>
                 </div>
                 <p>{{ $footerConfig['bio'] }}</p>

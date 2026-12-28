@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\NavigationItem;
 use App\Models\SiteSetting;
+use App\Services\MediaService;
 use App\Services\SettingsService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class SettingController extends Controller
 {
@@ -18,7 +20,7 @@ class SettingController extends Controller
         return view('admin.settings.brand');
     }
 
-    public function updateBrand(Request $request)
+    public function updateBrand(Request $request, MediaService $media)
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
@@ -26,10 +28,35 @@ class SettingController extends Controller
             'copyright' => ['nullable', 'string', 'max:200'],
             'instagram_url' => ['nullable', 'url', 'max:200'],
             'instagram_handle' => ['nullable', 'string', 'max:60'],
+            'logo_light' => ['nullable', 'file', 'mimes:svg,png,jpg,jpeg', 'max:2048'],
+            'logo_dark' => ['nullable', 'file', 'mimes:svg,png,jpg,jpeg', 'max:2048'],
+            'favicon' => ['nullable', 'file', 'mimes:svg', 'max:512'],
         ]);
 
         foreach ($data as $key => $value) {
+            if ($key === 'logo_light' || $key === 'logo_dark' || $key === 'favicon') {
+                continue; // handle files separately
+            }
             SiteSetting::set('brand', $key, $value);
+        }
+
+        // Upload logo files
+        foreach (['logo_light', 'logo_dark', 'favicon'] as $field) {
+            if ($request->hasFile($field)) {
+                $file = $request->file($field);
+                $asset = $media->upload($file, 'branding');
+
+                // Delete old file if exists
+                $oldPath = SiteSetting::get('brand', $field);
+                if ($oldPath) {
+                    $oldAsset = \App\Models\MediaAsset::where('path', $oldPath)->first();
+                    if ($oldAsset) {
+                        $media->delete($oldAsset);
+                    }
+                }
+
+                SiteSetting::set('brand', $field, $asset->path);
+            }
         }
 
         return back()->with('success', 'Brand settings updated.');

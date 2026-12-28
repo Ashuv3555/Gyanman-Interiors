@@ -6,11 +6,15 @@
 <nav class="site-nav" id="siteNav">
     <div class="container nav-inner">
         <a href="{{ route('home') }}" class="nav-logo" aria-label="{{ $brand['name'] }} home">
-            <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
-                <circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="1" opacity="0.3" fill="none"/>
-                <path d="M32 18A14 14 0 0 0 18 32A14 14 0 0 0 32 46H40V34H26" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="44" y="22" width="4" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" rx="2"/>
-            </svg>
+            @if($logoLight)
+                <img src="{{ asset('storage/' . $logoLight) }}" alt="{{ $brand['name'] }} logo" width="44" height="44">
+            @else
+                <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="1" opacity="0.3" fill="none"/>
+                    <path d="M32 18A14 14 0 0 0 18 32A14 14 0 0 0 32 46H40V34H26" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="44" y="22" width="4" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" rx="2"/>
+                </svg>
+            @endif
             <span class="wordmark">{{ strtoupper($brand['name']) }}</span>
         </a>
 
