@@ -1,0 +1,41 @@
+# ============================================================================
+# Gyanman Interiors — Root .htaccess
+# Handles two Hostinger deployment styles:
+#   1. Document root = project root  -> rewrites everything into /public
+#   2. Document root = /public       -> this file is simply ignored
+# Also blocks direct web access to sensitive files/folders.
+# ============================================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ------------------------------------------------------------------------
+    # 1) Block access to sensitive files & folders (defence in depth)
+    # ------------------------------------------------------------------------
+    RewriteRule ^(\.env|\.git|\.gitattributes|\.github|composer\.(json|lock|phar)|phpunit\.xml|artisan|package.*\.json|vite\.config\.js|smoke-test\.php|README\.md|DEPLOY_HOSTINGER\.md|PROJECT_DETAILS\.txt) - [F,L]
+
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/|$) - [F,L]
+
+    # ------------------------------------------------------------------------
+    # 2) If the document root is the project root (not /public),
+    #    route every request into the /public front controller.
+    # ------------------------------------------------------------------------
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# --------------------------------------------------------------------------
+# 3) Deny access to dotfiles globally
+# --------------------------------------------------------------------------
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# --------------------------------------------------------------------------
+# 4) Basic security headers
+# --------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

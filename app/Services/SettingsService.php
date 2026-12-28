@@ -1,0 +1,118 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\SiteSetting;
+
+class SettingsService
+{
+    /**
+     * Default brand palette (Bright Editorial).
+     */
+    public const DEFAULT_COLORS = [
+        'canvas' => '#FFFFFF',
+        'alt' => '#F8FAFC',
+        'border' => '#E2E8F0',
+        'primary' => '#1D4ED8',
+        'primary_dark' => '#1E40AF',
+        'cta' => '#9E1B32',
+        'cta_hover' => '#B81D48',
+        'terracotta' => '#E85D3F',
+        'mustard' => '#FACC15',
+        'mustard_text' => '#111827',
+        'ink' => '#111827',
+        'ink_secondary' => '#4B5563',
+        'whatsapp' => '#25D366',
+        'whatsapp_hover' => '#1EBE5D',
+    ];
+
+    public const DEFAULT_FONT = [
+        'display' => 'Playfair Display',
+        'body' => 'Plus Jakarta Sans',
+    ];
+
+    /**
+     * Get all colors (with defaults fallback).
+     */
+    public function colors(): array
+    {
+        return array_merge(self::DEFAULT_COLORS, (array) SiteSetting::get('colors', 'palette', []));
+    }
+
+    /**
+     * Map theme color keys to the legacy CSS variable names used by style.css,
+     * so admin theme edits apply site-wide without rewriting the stylesheet.
+     */
+    public const COLOR_VAR_MAP = [
+        'canvas' => '--white',
+        'alt' => '--alt',
+        'border' => '--border',
+        'primary' => '--blue',
+        'primary_dark' => '--blue-dark',
+        'cta' => '--burgundy',
+        'cta_hover' => '--wine',
+        'terracotta' => '--terracotta',
+        'mustard' => '--mustard',
+        'mustard_text' => '--mustard-text',
+        'ink' => '--ink',
+        'ink_secondary' => '--ink-2',
+        'whatsapp' => '--whatsapp',
+        'whatsapp_hover' => '--whatsapp-hover',
+    ];
+
+    /**
+     * Get CSS custom properties string for inline <style>.
+     * Outputs both --color-* and legacy variable names for full coverage.
+     */
+    public function cssVariables(): string
+    {
+        $colors = $this->colors();
+        $vars = [];
+        foreach ($colors as $key => $value) {
+            $vars[] = '--color-' . str_replace('_', '-', $key) . ': ' . $value . ';';
+            if (isset(self::COLOR_VAR_MAP[$key])) {
+                $vars[] = self::COLOR_VAR_MAP[$key] . ': ' . $value . ';';
+            }
+        }
+        $fonts = $this->fonts();
+        $vars[] = '--font-display: "' . $fonts['display'] . '", serif;';
+        $vars[] = '--font-body: "' . $fonts['body'] . '", sans-serif;';
+        // Map to font variables used in style.css
+        $vars[] = '--font-playfair: "' . $fonts['display'] . '", serif;';
+        $vars[] = '--font-jakarta: "' . $fonts['body'] . '", sans-serif;';
+        return implode("\n", $vars);
+    }
+
+    public function fonts(): array
+    {
+        return array_merge(self::DEFAULT_FONT, (array) SiteSetting::get('typography', 'fonts', []));
+    }
+
+    public function brand(): array
+    {
+        return [
+            'name' => SiteSetting::get('brand', 'name', 'Gyanman Interiors'),
+            'tagline' => SiteSetting::get('brand', 'tagline', 'Key to your Heaven Place'),
+            'copyright' => SiteSetting::get('brand', 'copyright', '© 2026 Gyanman Interiors. All rights reserved.'),
+        ];
+    }
+
+    public function footer(): array
+    {
+        return [
+            'bio' => SiteSetting::get('footer', 'bio', 'Key to your Heaven Place. We design residential, commercial, and turnkey interiors with 3D visualization, modular execution, and a 45-day delivery promise.'),
+            'show_back_to_top' => (bool) SiteSetting::get('footer', 'show_back_to_top', true),
+            'credit_line' => SiteSetting::get('footer', 'credit_line', ''),
+        ];
+    }
+
+    public function instagram(): string
+    {
+        return SiteSetting::get('brand', 'instagram_url', 'https://www.instagram.com/gyanman_interiors/');
+    }
+
+    public function instagramHandle(): string
+    {
+        return SiteSetting::get('brand', 'instagram_handle', '@gyanman_interiors');
+    }
+}

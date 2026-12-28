@@ -1,0 +1,104 @@
+# ============================================================================
+# Gyanman Interiors — GitHub Actions auto-deploy to Hostinger (SSH + rsync)
+#
+# REQUIRED GitHub Repository Secrets (Settings -> Secrets and variables -> Actions):
+#   HOST            — Hostinger SSH host (e.g. ssh.hostinger.com or your server IP)
+#   HOST_USERNAME   — SSH username
+#   HOST_DEPLOY_PATH— Absolute path to the app on the server
+#                     (e.g. /home/u123456789/domains/yourdomain.com/public_html)
+#   SSH_PRIVATE_KEY — Private SSH key (full contents of the id_rsa / id_ed25519 key)
+#   SSH_PUBLIC_KEY  — (optional) paste the matching public key into Hostinger's
+#                     SSH access settings so this workflow can authenticate.
+#
+# HOW IT WORKS:
+#   On every push to `main`, the app is rsynced to the server (excluding
+#   vendor/, node_modules/, .env, and storage data), then composer install,
+#   migrate, and cache rebuild run over SSH. No Node.js is used at runtime.
+# ============================================================================
+
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: {}
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # ------------------------------------------------------------------
+      # (Optional) Build step placeholder. This project ships pre-compiled
+      # pure CSS/JS, so no build is required. If you ever add a build step
+      # that does NOT need Node at runtime, you can run it here.
+      # ------------------------------------------------------------------
+
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Add server to known hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H "${{ secrets.HOST }}" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+      - name: rsync code to Hostinger (exclude runtime & secrets)
+        run: |
+          rsync -avz --delete \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='node_modules' \
+            --exclude='vendor' \
+            --exclude='.env' \
+            --exclude='storage/app/public' \
+            --exclude='storage/logs' \
+            --exclude='storage/framework/cache' \
+            --exclude='storage/framework/sessions' \
+            --exclude='storage/framework/views' \
+            --exclude='database/database.sqlite' \
+            ./ "${{ secrets.HOST_USERNAME }}@${{ secrets.HOST }}:${{ secrets.HOST_DEPLOY_PATH }}/"
+
+      - name: Run post-deploy commands on server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.HOST_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd ${{ secrets.HOST_DEPLOY_PATH }}
+
+            # Install PHP dependencies (production only, no dev)
+            composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+            # Ensure environment + key
+            if [ ! -f .env ]; then
+              cp .env.example .env
+            fi
+            php artisan key:generate --force || true
+
+            # Run database migrations
+            php artisan migrate --force
+
+            # Link storage (public disk)
+            php artisan storage:link || true
+
+            # Rebuild caches
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+
+            # Set proper permissions
+            chmod -R 775 storage bootstrap/cache || true
+
+            echo "Deployment complete."
