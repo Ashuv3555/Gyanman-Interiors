@@ -121,27 +121,36 @@
             .ds-overlay { position: fixed; inset: 0; background: rgba(17,24,39,0.55); backdrop-filter: blur(3px); z-index: 9998; }
             .ds-modal {
                 position: fixed; z-index: 9999; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.96);
-                width: min(620px, calc(100vw - 1.5rem)); max-height: min(72vh, 640px);
+                width: min(620px, calc(100vw - 1.5rem)); max-height: min(86vh, 780px);
                 background: #fff; border-radius: 14px; overflow: hidden;
                 display: flex; flex-direction: column; box-shadow: 0 30px 70px -20px rgba(0,0,0,0.5);
                 opacity: 0; transition: opacity .18s ease, transform .18s ease;
             }
             .ds-root.ds-open .ds-modal { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-            .ds-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; padding: 0.85rem 1rem; border-bottom: 1px solid #E2E8F0; }
+            .ds-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; padding: 0.85rem 1rem; border-bottom: 1px solid #E2E8F0; flex-shrink: 0; }
             .ds-head h3 { margin: 0 0 0.15rem; font-size: 0.95rem; color: #111827; }
             .ds-head p { margin: 0; font-size: 0.7rem; color: #4B5563; }
             .ds-close { background: none; border: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: #4B5563; padding: 0 0.35rem; }
             .ds-close:hover { color: #9E1B32; }
-            .ds-tabs { display: flex; gap: 0.4rem; padding: 0.7rem 1rem 0; flex-wrap: wrap; }
+            .ds-tabs { display: flex; gap: 0.4rem; padding: 0.7rem 1rem 0; flex-wrap: wrap; flex-shrink: 0; }
             .ds-tab {
                 background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 999px; cursor: pointer;
                 padding: 0.4rem 0.85rem; font-size: 0.72rem; font-weight: 700; color: #4B5563; transition: all .2s;
             }
             .ds-tab span { font-weight: 500; opacity: 0.65; margin-left: 0.3rem; font-size: 0.65rem; }
             .ds-tab.active { background: #111827; border-color: #111827; color: #fff; }
-            .ds-panel { display: none; padding: 0.8rem 1rem; overflow-y: auto; }
-            .ds-panel.active { display: block; }
-            .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 0.6rem; }
+            /* Form must fill remaining modal height so the panel can scroll */
+            #dsForm { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+            .ds-panel { display: none; flex: 1 1 auto; min-height: 0; padding: 0.8rem 1rem; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+            .ds-panel.active { display: flex; flex-direction: column; }
+            .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 0.6rem; align-content: start; }
+
+            /* Visible scrollbar for the design list */
+            .ds-panel::-webkit-scrollbar { width: 9px; }
+            .ds-panel::-webkit-scrollbar-track { background: #F1F5F9; border-radius: 999px; margin: 0.4rem 0; }
+            .ds-panel::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 999px; border: 2px solid #F1F5F9; }
+            .ds-panel::-webkit-scrollbar-thumb:hover { background: #1D4ED8; }
+            .ds-panel { scrollbar-width: thin; scrollbar-color: #94A3B8 #F1F5F9; }
             .ds-card {
                 position: relative; text-align: left; background: #fff; border: 1.5px solid #E2E8F0; border-radius: 10px;
                 padding: 0.6rem 0.65rem 0.55rem; cursor: pointer; transition: all .18s; display: flex; flex-direction: column; gap: 0.4rem;
@@ -165,7 +174,7 @@
             .ds-wire--ftr i { background: #4B5563; }
             .ds-wire--ftr .w-brand { width: 30%; background: #9E1B32; }
             .ds-wire--ftr .w-cta { background: #FACC15; }
-            .ds-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.65rem 1rem; border-top: 1px solid #E2E8F0; background: #F8FAFC; font-size: 0.68rem; color: #4B5563; }
+            .ds-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.65rem 1rem; border-top: 1px solid #E2E8F0; background: #F8FAFC; font-size: 0.68rem; color: #4B5563; flex-shrink: 0; }
             .ds-done { background: #1D4ED8; color: #fff; border: none; border-radius: 999px; padding: 0.45rem 1.2rem; font-weight: 700; font-size: 0.75rem; cursor: pointer; }
             .ds-done:hover { background: #1E40AF; }
             .ds-toast {
