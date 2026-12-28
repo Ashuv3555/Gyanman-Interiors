@@ -105,49 +105,55 @@
         </div>
 
         <style>
+            /* [hidden] must win over display:flex/block below — this was the close bug */
+            .ds-overlay[hidden], .ds-modal[hidden] { display: none !important; }
+
             .ds-root { position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 9998; font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif); }
             .ds-fab {
                 display: inline-flex; align-items: center; gap: 0.5rem;
                 background: #111827; color: #fff; border: none; cursor: pointer;
-                padding: 0.75rem 1.15rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem;
+                padding: 0.7rem 1.05rem; border-radius: 999px; font-weight: 700; font-size: 0.75rem;
                 letter-spacing: 0.06em; text-transform: uppercase;
                 box-shadow: 0 12px 30px -8px rgba(17,24,39,0.45); transition: transform .2s, background .2s;
             }
             .ds-fab:hover { background: #1D4ED8; transform: translateY(-2px); }
-            .ds-overlay { position: fixed; inset: 0; background: rgba(17,24,39,0.6); backdrop-filter: blur(3px); z-index: 9998; }
+            .ds-root.ds-open .ds-fab { display: none; }
+            .ds-overlay { position: fixed; inset: 0; background: rgba(17,24,39,0.55); backdrop-filter: blur(3px); z-index: 9998; }
             .ds-modal {
-                position: fixed; z-index: 9999; left: 50%; top: 50%; transform: translate(-50%, -50%);
-                width: min(960px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem);
-                background: #fff; border-radius: 18px; overflow: hidden;
-                display: flex; flex-direction: column; box-shadow: 0 40px 90px -20px rgba(0,0,0,0.5);
+                position: fixed; z-index: 9999; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.96);
+                width: min(620px, calc(100vw - 1.5rem)); max-height: min(72vh, 640px);
+                background: #fff; border-radius: 14px; overflow: hidden;
+                display: flex; flex-direction: column; box-shadow: 0 30px 70px -20px rgba(0,0,0,0.5);
+                opacity: 0; transition: opacity .18s ease, transform .18s ease;
             }
-            .ds-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid #E2E8F0; }
-            .ds-head h3 { margin: 0 0 0.25rem; font-size: 1.15rem; color: #111827; }
-            .ds-head p { margin: 0; font-size: 0.78rem; color: #4B5563; }
-            .ds-close { background: none; border: none; font-size: 1.7rem; line-height: 1; cursor: pointer; color: #4B5563; padding: 0 0.4rem; }
+            .ds-root.ds-open .ds-modal { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            .ds-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; padding: 0.85rem 1rem; border-bottom: 1px solid #E2E8F0; }
+            .ds-head h3 { margin: 0 0 0.15rem; font-size: 0.95rem; color: #111827; }
+            .ds-head p { margin: 0; font-size: 0.7rem; color: #4B5563; }
+            .ds-close { background: none; border: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: #4B5563; padding: 0 0.35rem; }
             .ds-close:hover { color: #9E1B32; }
-            .ds-tabs { display: flex; gap: 0.5rem; padding: 0.9rem 1.5rem 0; flex-wrap: wrap; }
+            .ds-tabs { display: flex; gap: 0.4rem; padding: 0.7rem 1rem 0; flex-wrap: wrap; }
             .ds-tab {
                 background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 999px; cursor: pointer;
-                padding: 0.5rem 1rem; font-size: 0.78rem; font-weight: 700; color: #4B5563; transition: all .2s;
+                padding: 0.4rem 0.85rem; font-size: 0.72rem; font-weight: 700; color: #4B5563; transition: all .2s;
             }
-            .ds-tab span { font-weight: 500; opacity: 0.65; margin-left: 0.3rem; font-size: 0.7rem; }
+            .ds-tab span { font-weight: 500; opacity: 0.65; margin-left: 0.3rem; font-size: 0.65rem; }
             .ds-tab.active { background: #111827; border-color: #111827; color: #fff; }
-            .ds-panel { display: none; padding: 1.1rem 1.5rem; overflow-y: auto; }
+            .ds-panel { display: none; padding: 0.8rem 1rem; overflow-y: auto; }
             .ds-panel.active { display: block; }
-            .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 0.8rem; }
+            .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 0.6rem; }
             .ds-card {
-                position: relative; text-align: left; background: #fff; border: 1.5px solid #E2E8F0; border-radius: 12px;
-                padding: 0.8rem 0.85rem 0.7rem; cursor: pointer; transition: all .18s; display: flex; flex-direction: column; gap: 0.5rem;
+                position: relative; text-align: left; background: #fff; border: 1.5px solid #E2E8F0; border-radius: 10px;
+                padding: 0.6rem 0.65rem 0.55rem; cursor: pointer; transition: all .18s; display: flex; flex-direction: column; gap: 0.4rem;
             }
             .ds-card:hover { border-color: #1D4ED8; transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(29,78,216,0.4); }
             .ds-card.active { border-color: #9E1B32; background: #FFF7F9; box-shadow: 0 0 0 3px rgba(158,27,50,0.12); }
-            .ds-num { position: absolute; top: 0.6rem; right: 0.7rem; font-size: 0.68rem; font-weight: 800; color: #94A3B8; letter-spacing: 0.08em; }
-            .ds-card-body { display: flex; flex-direction: column; gap: 0.15rem; }
-            .ds-name { font-size: 0.84rem; font-weight: 800; color: #111827; }
-            .ds-desc { font-size: 0.7rem; color: #4B5563; line-height: 1.35; }
-            .ds-check { align-self: flex-start; font-size: 0.65rem; font-weight: 800; color: #9E1B32; background: #FDE7ED; padding: 0.15rem 0.5rem; border-radius: 999px; }
-            .ds-wire { display: flex; gap: 3px; align-items: flex-end; height: 34px; background: #F8FAFC; border: 1px solid #EEF2F7; border-radius: 6px; padding: 4px 5px; }
+            .ds-num { position: absolute; top: 0.45rem; right: 0.55rem; font-size: 0.62rem; font-weight: 800; color: #94A3B8; letter-spacing: 0.08em; }
+            .ds-card-body { display: flex; flex-direction: column; gap: 0.1rem; }
+            .ds-name { font-size: 0.76rem; font-weight: 800; color: #111827; }
+            .ds-desc { font-size: 0.64rem; color: #4B5563; line-height: 1.3; }
+            .ds-check { align-self: flex-start; font-size: 0.6rem; font-weight: 800; color: #9E1B32; background: #FDE7ED; padding: 0.12rem 0.45rem; border-radius: 999px; }
+            .ds-wire { display: flex; gap: 3px; align-items: flex-end; height: 28px; background: #F8FAFC; border: 1px solid #EEF2F7; border-radius: 6px; padding: 4px 5px; }
             .ds-wire i { display: block; background: #CBD5E1; border-radius: 2px; flex: 1; height: 45%; }
             .ds-wire--home { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 3px; }
             .ds-wire--home i { flex: none; height: 6px; background: #CBD5E1; }
@@ -159,23 +165,24 @@
             .ds-wire--ftr i { background: #4B5563; }
             .ds-wire--ftr .w-brand { width: 30%; background: #9E1B32; }
             .ds-wire--ftr .w-cta { background: #FACC15; }
-            .ds-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1.5rem; border-top: 1px solid #E2E8F0; background: #F8FAFC; font-size: 0.72rem; color: #4B5563; }
-            .ds-done { background: #1D4ED8; color: #fff; border: none; border-radius: 999px; padding: 0.55rem 1.4rem; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+            .ds-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.65rem 1rem; border-top: 1px solid #E2E8F0; background: #F8FAFC; font-size: 0.68rem; color: #4B5563; }
+            .ds-done { background: #1D4ED8; color: #fff; border: none; border-radius: 999px; padding: 0.45rem 1.2rem; font-weight: 700; font-size: 0.75rem; cursor: pointer; }
             .ds-done:hover { background: #1E40AF; }
             .ds-toast {
-                position: fixed; left: 1.25rem; bottom: 5.2rem; background: #111827; color: #fff;
-                padding: 0.7rem 1.1rem; border-radius: 10px; font-size: 0.8rem; font-weight: 600;
+                position: fixed; left: 1.25rem; bottom: 4.8rem; background: #111827; color: #fff;
+                padding: 0.6rem 1rem; border-radius: 10px; font-size: 0.75rem; font-weight: 600;
                 box-shadow: 0 16px 40px -12px rgba(0,0,0,0.5); animation: dsToastIn .3s ease;
             }
             @keyframes dsToastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
             @media (max-width: 640px) {
                 .ds-fab span { display: none; }
-                .ds-fab { padding: 0.8rem; border-radius: 50%; }
-                .ds-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+                .ds-fab { padding: 0.7rem; border-radius: 50%; }
+                .ds-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
                 .ds-foot span { display: none; }
+                .ds-modal { max-height: calc(100vh - 2rem); }
             }
             @media (prefers-reduced-motion: reduce) {
-                .ds-fab, .ds-card { transition: none; }
+                .ds-fab, .ds-card, .ds-modal { transition: none; }
                 .ds-toast { animation: none; }
             }
         </style>
@@ -194,12 +201,16 @@
                 var idInput = document.getElementById('dsId');
 
                 function open() {
+                    root.classList.add('ds-open');
                     overlay.hidden = false; modal.hidden = false;
                     document.documentElement.style.overflow = 'hidden';
+                    closeBtn.focus();
                 }
                 function close() {
+                    root.classList.remove('ds-open');
                     overlay.hidden = true; modal.hidden = true;
                     document.documentElement.style.overflow = '';
+                    fab.focus();
                 }
 
                 fab.addEventListener('click', open);
