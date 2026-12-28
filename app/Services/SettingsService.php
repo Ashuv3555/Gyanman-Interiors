@@ -115,4 +115,23 @@ class SettingsService
     {
         return SiteSetting::get('brand', 'instagram_handle', '@gyanman_interiors');
     }
+
+    /**
+     * Resolve the active Design Studio selections (homepage / header / footer).
+     * Falls back to design #1 when a stored id no longer exists.
+     */
+    public function design(): array
+    {
+        $out = [];
+        foreach (['home', 'header', 'footer'] as $type) {
+            $id = (int) SiteSetting::get('design', $type, 1);
+            $definitions = config("designs.{$type}", []);
+            if (!isset($definitions[$id])) {
+                $id = 1;
+            }
+            $out["{$type}_id"] = $id;
+            $out[$type] = $definitions[$id];
+        }
+        return $out;
+    }
 }

@@ -36,12 +36,14 @@
         }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/designs.css') }}">
 
     @stack('head')
 </head>
 <body>
 
     @include('components.floating-whatsapp')
+    @include('components.design-float')
     @include('components.header')
 
     <main>

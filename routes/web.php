@@ -112,6 +112,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'editor'])->group(fu
     Route::delete('leads/{lead}', [LeadController::class, 'destroy'])->name('leads.destroy');
     Route::get('leads/export', [LeadController::class, 'export'])->name('leads.export');
 
+    // Design Studio — homepage / header / footer design picker
+    Route::post('designs', [\App\Http\Controllers\Admin\SettingController::class, 'updateDesign'])->name('designs.save');
+
     // Settings (admin only)
     Route::middleware('admin')->group(function () {
         Route::get('settings/brand', [SettingController::class, 'editBrand'])->name('settings.brand');

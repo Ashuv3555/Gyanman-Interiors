@@ -40,6 +40,8 @@ class AppServiceProvider extends ServiceProvider
             'logoLight' => \App\Models\SiteSetting::get('brand', 'logo_light', ''),
             'logoDark' => \App\Models\SiteSetting::get('brand', 'logo_dark', ''),
             'faviconPath' => \App\Models\SiteSetting::get('brand', 'favicon', ''),
+            'design' => $settings->design(),
+            'designOptions' => config('designs', []),
             ]);
         });
     }

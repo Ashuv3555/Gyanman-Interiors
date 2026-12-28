@@ -3,7 +3,7 @@
     $waUrl = $whatsappService->url([], \App\Models\SiteSetting::get('whatsapp', 'default_template'));
 @endphp
 
-<nav class="site-nav" id="siteNav">
+<nav class="site-nav header--{{ $design['header']['key'] ?? 'classic' }}" id="siteNav">
     <div class="container nav-inner">
         <a href="{{ route('home') }}" class="nav-logo" aria-label="{{ $brand['name'] }} home">
             @if($logoLight)

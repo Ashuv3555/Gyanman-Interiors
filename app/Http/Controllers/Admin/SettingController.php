@@ -62,6 +62,21 @@ class SettingController extends Controller
         return back()->with('success', 'Brand settings updated.');
     }
 
+    /** Design Studio — apply a homepage / header / footer design */
+    public function updateDesign(Request $request)
+    {
+        $data = $request->validate([
+            'type' => ['required', 'in:home,header,footer'],
+            'id' => ['required', 'integer', 'min:1', 'max:20'],
+        ]);
+
+        SiteSetting::set('design', $data['type'], (int) $data['id']);
+
+        $label = config("designs.{$data['type']}.{$data['id']}.name", '#' . $data['id']);
+
+        return redirect()->route('home')->with('design_applied', ucfirst($data['type']) . ' design applied: ' . $label);
+    }
+
     /** Theme colors */
     public function editTheme()
     {
