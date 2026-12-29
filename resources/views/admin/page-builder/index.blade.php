@@ -42,9 +42,9 @@
                             <td>{{ $section->section_type }}</td>
                             <td>
                                 @if(isset($section->payload['content']) && $section->payload['content'])
-                                    <span class="text-muted" style="font-size:0.75rem">{{ Str::limit($section->payload['content'], 30) }}</span>
+                                    <span class="text-muted" style="font-size:0.75rem">{{ str_limit($section->payload['content'], 30) }}</span>
                                 @elseif($section->title)
-                                    <span class="text-muted" style="font-size:0.75">{{ Str::limit($section->title, 30) }}</span>
+                                    <span class="text-muted" style="font-size:0.75">{{ str_limit($section->title, 30) }}</span>
                                 @else
                                     <span class="text-muted" style="font-size:0.75">—</span>
                                 @endif
@@ -84,7 +84,3 @@
 </div>
 
 @endsection
-
-@php
-use Illuminate\Support\Str;
-@endphp
