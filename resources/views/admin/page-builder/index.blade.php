@@ -50,7 +50,7 @@
                                 @endif
                             </td>
                             <td>
-                                <form method="POST" action="{{ route('pages.sections.update', $section) }}" class="inline-form" style="display:inline">
+                                <form method="POST" action="{{ route('admin.pages.sections.update', $section) }}" class="inline-form" style="display:inline">
                                     @csrf @method('PUT')
                                     <select name="is_visible" onchange="this.form.submit()" style="padding:0.25rem 0.5rem;border:1px solid var(--admin-border);border-radius:6px;font-size:0.75rem;background:transparent">
                                         <option value="1" {{ $section->is_visible ? 'selected' : '' }}>✓ Show</option>
@@ -67,8 +67,8 @@
                                 </form>
                             </td>
                             <td style="text-align:right">
-                                <a href="{{ route('pages.sections.edit', $section) }}" class="btn-admin btn-ghost-admin btn-sm-admin">Edit</a>
-                                <form method="POST" action="{{ route('pages.sections.destroy', $section) }}" class="inline-form inline-delete" data-confirm="Delete this section?" style="display:inline">
+                                <a href="{{ route('admin.pages.sections.edit', $section) }}" class="btn-admin btn-ghost-admin btn-sm-admin">Edit</a>
+                                <form method="POST" action="{{ route('admin.pages.sections.destroy', $section) }}" class="inline-form inline-delete" data-confirm="Delete this section?" style="display:inline">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="btn-admin btn-danger-admin btn-sm-admin">Delete</button>
                                 </form>
