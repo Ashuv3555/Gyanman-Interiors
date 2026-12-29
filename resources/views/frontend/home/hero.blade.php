@@ -1,11 +1,19 @@
 @php
     $hs = $homeDesign['hero'] ?? 'split';
+    $heroStyles = $hero ? $hero->payload['styles'] ?? [] : [];
+    $heroCss = [];
+    if (!empty($heroStyles['font_family'])) $heroCss[] = "font-family: {$heroStyles['font_family']}";
+    if (!empty($heroStyles['font_size'])) $heroCss[] = "font-size: {$heroStyles['font_size']}";
+    if (!empty($heroStyles['font_weight'])) $heroCss[] = "font-weight: {$heroStyles['font_weight']}";
+    if (!empty($heroStyles['text_color'])) $heroCss[] = "color: {$heroStyles['text_color']}";
+    if (!empty($heroStyles['bg_color'])) $heroCss[] = "background-color: {$heroStyles['bg_color']}";
+    $heroStyleString = implode('; ', $heroCss);
 @endphp
 
 @if($hs === 'full')
 
     {{-- ===== HERO: Grand Full-Bleed ===== --}}
-    <section class="hero hero--full">
+    <section class="hero hero--full" @if($heroStyleString) style="{{ $heroStyleString }}" @endif>
         <div class="hero-bg">
             <img src="https://images.unsplash.com/photo-1600210492486-942843b778dc?w=1920&q=85&auto=format&fit=crop" alt="Luxury interior architecture" loading="eager" decoding="async">
             <div class="overlay"></div>
@@ -21,7 +29,7 @@
 @elseif($hs === 'centered')
 
     {{-- ===== HERO: Center Stage ===== --}}
-    <section class="hero hero--centered">
+    <section class="hero hero--centered" @if($heroStyleString) style="{{ $heroStyleString }}" @endif>
         <div class="hero-bg hero-bg--soft">
             <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=85&auto=format&fit=crop" alt="Luxury interior architecture" loading="eager" decoding="async">
             <div class="overlay"></div>
@@ -36,7 +44,7 @@
 @elseif($hs === 'minimal')
 
     {{-- ===== HERO: Type First ===== --}}
-    <section class="hero hero--minimal">
+    <section class="hero hero--minimal" @if($heroStyleString) style="{{ $heroStyleString }}" @endif>
         <div class="container hero-content">
             <div class="hero-grid">
                 <div class="hero-minimal-copy">
@@ -60,7 +68,7 @@
 @elseif($hs === 'reverse')
 
     {{-- ===== HERO: Gallery Reverse ===== --}}
-    <section class="hero hero--reverse">
+    <section class="hero hero--reverse" @if($heroStyleString) style="{{ $heroStyleString }}" @endif>
         <div class="hero-bg">
             <img src="https://images.unsplash.com/photo-1600210492486-942843b778dc?w=1920&q=85&auto=format&fit=crop" alt="Luxury interior architecture" loading="eager" decoding="async">
             <div class="overlay"></div>
@@ -87,7 +95,7 @@
 @elseif($hs === 'panel')
 
     {{-- ===== HERO: Overlap Panel ===== --}}
-    <section class="hero hero--panel">
+    <section class="hero hero--panel" @if($heroStyleString) style="{{ $heroStyleString }}" @endif>
         <div class="hero-bg">
             <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=85&auto=format&fit=crop" alt="Luxury interior architecture" loading="eager" decoding="async">
             <div class="overlay"></div>
@@ -102,7 +110,7 @@
 @else
 
     {{-- ===== HERO: Editorial Split (classic default) ===== --}}
-    <section class="hero">
+    <section class="hero" @if($heroStyleString) style="{{ $heroStyleString }}" @endif>
         <div class="hero-bg">
             <img src="https://images.unsplash.com/photo-1600210492486-942843b778dc?w=1920&q=85&auto=format&fit=crop" alt="Luxury interior architecture" loading="eager" decoding="async">
             <div class="overlay"></div>

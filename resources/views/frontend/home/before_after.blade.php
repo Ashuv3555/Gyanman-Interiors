@@ -1,10 +1,15 @@
-{{-- Before / After section (Design Studio partial) --}}
-<section class="section {{ ($sectionAlt ?? false) ? 'section-alt' : '' }}">
+{{-- Before / After section (Page Builder + Design Studio) --}}
+<section class="section {{ ($sectionAlt ?? false) ? 'section-alt' : '' }}" @include('components.section-styles', ['section' => $section ?? null])>
     <div class="container">
+        @php
+            $secTitle = $section ? ($section->title ?? $section->payload['title'] ?? '') : ($beforeAfter->title ?? '');
+            $secSubtitle = $section ? ($section->subtitle ?? $section->payload['subtitle'] ?? '') : ($beforeAfter->subtitle ?? '');
+            $secKicker = $section ? ($section->payload['kicker_title'] ?? 'Editorial Story') : 'Editorial Story';
+        @endphp
         <div class="section-header">
-            <div class="section-kicker reveal"><span class="line"></span><span class="text">Editorial Story</span></div>
-            <h2 class="section-title reveal">{{ $beforeAfter->title ?? 'Space Transformations' }}</h2>
-            <p class="section-subhead reveal">{{ $beforeAfter->subtitle ?? '' }}</p>
+            <div class="section-kicker reveal"><span class="line"></span><span class="text">{{ $secKicker }}</span></div>
+            <h2 class="section-title reveal">{{ $secTitle ?: 'Space Transformations' }}</h2>
+            <p class="section-subhead reveal">{{ $secSubtitle }}</p>
         </div>
         <div class="ba-slider reveal" id="baSlider">
             <div class="ba-before" id="baBefore">

@@ -28,7 +28,7 @@ class PageController extends Controller
 
         $data = [
             'page' => $page,
-            'sections' => $page->visibleSections(),
+            'sections' => $page->visibleSections()->get()->keyBy('section_key'),
             'featuredServices' => Service::active()->featured()->orderBy('sort_order')->get(),
             'featuredProjects' => Project::published()->featured()->orderBy('sort_order')->take(6)->get(),
             'timelinePhases' => ProcessPhase::active()->take(4)->get(),
@@ -44,7 +44,7 @@ class PageController extends Controller
         $page = Page::where('slug', 'about')->firstOrFail();
         return view('frontend.about', [
             'page' => $page,
-            'sections' => $page->visibleSections(),
+            'sections' => $page->visibleSections()->get()->keyBy('section_key'),
         ]);
     }
 
@@ -53,7 +53,7 @@ class PageController extends Controller
         $page = Page::where('slug', 'services')->firstOrFail();
         return view('frontend.services', [
             'page' => $page,
-            'sections' => $page->visibleSections(),
+            'sections' => $page->visibleSections()->get()->keyBy('section_key'),
             'services' => Service::active()->orderBy('sort_order')->get(),
         ]);
     }
@@ -63,7 +63,7 @@ class PageController extends Controller
         $page = Page::where('slug', 'projects')->firstOrFail();
         return view('frontend.projects', [
             'page' => $page,
-            'sections' => $page->visibleSections(),
+            'sections' => $page->visibleSections()->get()->keyBy('section_key'),
             'categories' => ProjectCategory::orderBy('sort_order')->get(),
             'projects' => Project::published()->with('category')->orderBy('sort_order')->get(),
         ]);
@@ -74,7 +74,7 @@ class PageController extends Controller
         $page = Page::where('slug', 'process')->firstOrFail();
         return view('frontend.process', [
             'page' => $page,
-            'sections' => $page->visibleSections(),
+            'sections' => $page->visibleSections()->get()->keyBy('section_key'),
             'phases' => ProcessPhase::active()->get(),
             'packages' => Package::active()->get(),
             'faqs' => Faq::active()->get(),
@@ -86,7 +86,7 @@ class PageController extends Controller
         $page = Page::where('slug', 'contact')->firstOrFail();
         return view('frontend.contact', [
             'page' => $page,
-            'sections' => $page->visibleSections(),
+            'sections' => $page->visibleSections()->get()->keyBy('section_key'),
             'propertyTypes' => ['2BHK Apartment', '3BHK Apartment', '4BHK Apartment', 'Villa / Independent House', 'Office / Commercial', 'Not sure yet'],
             'budgets' => ['Under ₹10 lakhs', '₹10–20 lakhs', '₹20–40 lakhs', '₹40+ lakhs', 'Not decided'],
             'timelines' => ['Within 1 month', '1–3 months', '3–6 months', '6+ months', 'Just exploring'],

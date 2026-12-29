@@ -1,10 +1,15 @@
-{{-- Featured Services section (Design Studio partial) --}}
-<section class="section {{ ($sectionAlt ?? false) ? 'section-alt' : '' }}">
+{{-- Featured Services section (Page Builder + Design Studio) --}}
+<section class="section {{ ($sectionAlt ?? false) ? 'section-alt' : '' }}" @include('components.section-styles', ['section' => $section ?? null])>
     <div class="container">
+        @php
+            $secTitle = $section ? ($section->title ?? $section->payload['title'] ?? '') : ($featuredServicesSection->title ?? '');
+            $secSubtitle = $section ? ($section->subtitle ?? $section->payload['subtitle'] ?? '') : ($featuredServicesSection->subtitle ?? '');
+            $secKicker = $section ? ($section->payload['kicker_title'] ?? 'Editorial Story') : 'Editorial Story';
+        @endphp
         <div class="section-header">
-            <div class="section-kicker reveal"><span class="line"></span><span class="text">Editorial Story</span></div>
-            <h2 class="section-title reveal">{{ $featuredServicesSection->title ?? 'Featured Services' }}</h2>
-            <p class="section-subhead reveal">{{ $featuredServicesSection->subtitle ?? '' }}</p>
+            <div class="section-kicker reveal"><span class="line"></span><span class="text">{{ $secKicker }}</span></div>
+            <h2 class="section-title reveal">{{ $secTitle ?: 'Featured Services' }}</h2>
+            <p class="section-subhead reveal">{{ $secSubtitle }}</p>
         </div>
         <div class="services-grid">
             @foreach($featuredServices as $service)

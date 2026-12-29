@@ -3,13 +3,6 @@
 @php
     $whatsappService = app(\App\Services\WhatsAppService::class);
     $hero = $page->section('hero');
-    $metrics = $page->section('metrics');
-    $featuredServicesSection = $page->section('featured_services');
-    $beforeAfter = $page->section('before_after');
-    $selectedProjects = $page->section('selected_projects');
-    $timelineSection = $page->section('timeline');
-    $testimonialsSection = $page->section('testimonials');
-    $instagramSection = $page->section('instagram');
 
     // Active Design Studio homepage design (#1–#20)
     $homeDesign = $design['home'];
@@ -20,6 +13,10 @@
         ['value' => '10', 'suffix' => ' Years', 'label' => 'Material Warranty'],
         ['value' => '4.9', 'suffix' => '★', 'label' => 'Client Rating'],
     ];
+
+    // Sections from Page Builder (DB-driven). Fallback to design order if none exist.
+    $pageSections = $page->visibleSections()->get()->keyBy('section_key');
+    $designOrder = $homeDesign['order'];
 @endphp
 
 @section('content')
@@ -29,9 +26,23 @@
     {{-- Hero (design-driven style: split | full | centered | minimal | reverse | panel) --}}
     @include('frontend.home.hero')
 
-    {{-- Sections rendered in the design's configured order --}}
-    @foreach($homeDesign['order'] as $i => $sectionKey)
-        @include('frontend.home.' . $sectionKey, ['sectionAlt' => $i % 2 === 1])
+    {{-- Sections: use Page Builder sections if they exist, else design order --}}
+    @php
+        $renderedKeys = [];
+    @endphp
+
+    @foreach($pageSections as $sectionKey => $section)
+        @if(in_array($sectionKey, $designOrder))
+            @include('frontend.home.' . $sectionKey, ['section' => $section, 'sectionAlt' => true])
+            @php $renderedKeys[] = $sectionKey; @endphp
+        @endif
+    @endforeach
+
+    {{-- Render remaining design-order sections that have no DB section (fallback) --}}
+    @foreach($designOrder as $i => $sectionKey)
+        @if(!in_array($sectionKey, $renderedKeys))
+            @include('frontend.home.' . $sectionKey, ['section' => null, 'sectionAlt' => $i % 2 === 1])
+        @endif
     @endforeach
 
 </div>

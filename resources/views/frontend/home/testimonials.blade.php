@@ -1,10 +1,15 @@
-{{-- Testimonials section (Design Studio partial) --}}
-<section class="section {{ ($sectionAlt ?? false) ? 'section-alt' : '' }}">
+{{-- Testimonials section (Page Builder + Design Studio) --}}
+<section class="section {{ ($sectionAlt ?? false) ? 'section-alt' : '' }}" @include('components.section-styles', ['section' => $section ?? null])>
     <div class="container">
+        @php
+            $secTitle = $section ? ($section->title ?? $section->payload['title'] ?? '') : ($testimonialsSection->title ?? '');
+            $secSubtitle = $section ? ($section->subtitle ?? $section->payload['subtitle'] ?? '') : ($testimonialsSection->subtitle ?? '');
+            $secKicker = $section ? ($section->payload['kicker_title'] ?? 'Client Stories') : 'Client Stories';
+        @endphp
         <div class="section-header">
-            <div class="section-kicker reveal"><span class="line"></span><span class="text">Client Stories</span></div>
-            <h2 class="section-title reveal">{{ $testimonialsSection->title ?? 'Client Stories' }}</h2>
-            <p class="section-subhead reveal">{{ $testimonialsSection->subtitle ?? '' }}</p>
+            <div class="section-kicker reveal"><span class="line"></span><span class="text">{{ $secKicker }}</span></div>
+            <h2 class="section-title reveal">{{ $secTitle ?: 'Client Stories' }}</h2>
+            <p class="section-subhead reveal">{{ $secSubtitle }}</p>
         </div>
         <div class="testimonial-list testimonial-list--wide">
             @foreach($testimonials as $testimonial)

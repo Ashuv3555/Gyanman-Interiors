@@ -8,11 +8,19 @@
 @endphp
 
 @if(!$isVisible)
-    @php return; @endphp
-@endif
+    {{-- Section hidden by admin --}}
+@else
+    @php
+        $css = [];
+        if (!empty($styles['font_family'])) $css[] = "font-family: {$styles['font_family']}";
+        if (!empty($styles['font_size'])) $css[] = "font-size: {$styles['font_size']}";
+        if (!empty($styles['font_weight'])) $css[] = "font-weight: {$styles['font_weight']}";
+        if (!empty($styles['text_color'])) $css[] = "color: {$styles['text_color']}";
+        if (!empty($styles['bg_color'])) $css[] = "background-color: {$styles['bg_color']}";
+        $styleString = implode('; ', $css);
+    @endphp
 
-@section('section-header-' . $section->section_key)
-    <div class="section-header" @if($styleString = @include('components.section-styles', ['section' => $section])) style="{{ $styleString }}" @endif>
+    <div class="section-header" @if($styleString) style="{{ $styleString }}" @endif>
         @if($title)
             <div class="section-kicker reveal"><span class="line"></span><span class="text">{{ $title }}</span></div>
         @endif
@@ -27,6 +35,6 @@
             <p class="section-subhead reveal">{{ $payload['h2_subtitle'] }}</p>
         @endif
     </div>
-@endsection
 
-{{ $content }}
+    {!! $content !!}
+@endif
