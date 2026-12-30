@@ -77,6 +77,20 @@ class ProjectController extends Controller
         return back()->with('success', 'Project deleted.');
     }
 
+    public function reorder(Request $request)
+    {
+        $request->validate([
+            'order' => ['required', 'array'],
+            'order.*' => ['required', 'integer', 'exists:projects,id'],
+        ]);
+
+        foreach ($request->input('order') as $index => $id) {
+            Project::where('id', $id)->update(['sort_order' => $index + 1]);
+        }
+
+        return response()->json(['success' => true]);
+    }
+
     private function validateData(Request $request): array
     {
         $data = $request->validate([

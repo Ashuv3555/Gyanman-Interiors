@@ -77,6 +77,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'editor'])->group(fu
 
     // Projects
     Route::resource('projects', ProjectController::class)->except(['show']);
+    Route::post('projects/{project}/duplicate', [ProjectController::class, 'duplicate'])->name('projects.duplicate');
+    Route::post('projects/reorder', [ProjectController::class, 'reorder'])->name('projects.reorder');
 
     // Project categories
     Route::get('categories', [ProjectCategoryController::class, 'index'])->name('categories.index');
