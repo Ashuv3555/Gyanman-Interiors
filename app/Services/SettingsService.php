@@ -80,6 +80,15 @@ class SettingsService
         // Map to font variables used in style.css
         $vars[] = '--font-playfair: "' . $fonts['display'] . '", serif;';
         $vars[] = '--font-jakarta: "' . $fonts['body'] . '", sans-serif;';
+
+        // Menu design variables
+        $menuDesign = $this->menuDesign();
+        foreach ($menuDesign as $key => $value) {
+            if (!empty($value)) {
+                $vars[] = '--menu-' . str_replace('_', '-', $key) . ': ' . $value . ';';
+            }
+        }
+
         return implode("\n", $vars);
     }
 
@@ -133,5 +142,23 @@ class SettingsService
             $out[$type] = $definitions[$id];
         }
         return $out;
+    }
+
+    /**
+     * Menu Design Settings.
+     */
+    public function menuDesign(): array
+    {
+        return [
+            'header_menu_style' => SiteSetting::get('menu', 'header_style', 'default'),
+            'footer_menu_style' => SiteSetting::get('menu', 'footer_style', 'default'),
+            'menu_font_family' => SiteSetting::get('menu', 'font_family', 'Plus Jakarta Sans'),
+            'menu_font_size' => SiteSetting::get('menu', 'font_size', '0.875rem'),
+            'menu_font_weight' => SiteSetting::get('menu', 'font_weight', '500'),
+            'menu_text_color' => SiteSetting::get('menu', 'text_color', '#111827'),
+            'menu_hover_color' => SiteSetting::get('menu', 'hover_color', '#1D4ED8'),
+            'menu_bg_color' => SiteSetting::get('menu', 'bg_color', 'transparent'),
+            'menu_active_color' => SiteSetting::get('menu', 'active_color', '#1D4ED8'),
+        ];
     }
 }

@@ -179,6 +179,14 @@ class SettingController extends Controller
         SiteSetting::set('footer', 'show_back_to_top', $request->boolean('show_back_to_top') ? '1' : '0');
         SiteSetting::set('footer', 'credit_line', $request->input('credit_line', ''));
 
+        // Menu Design settings
+        $menuSettings = $request->input('menu', []);
+        foreach ($menuSettings as $key => $value) {
+            if (!empty($value)) {
+                SiteSetting::set('menu', $key, $value);
+            }
+        }
+
         return back()->with('success', 'Navigation & footer updated.');
     }
 

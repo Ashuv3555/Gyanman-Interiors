@@ -76,7 +76,6 @@ class PageController extends Controller
             'page' => $page,
             'sections' => $page->visibleSections()->get()->keyBy('section_key'),
             'phases' => ProcessPhase::active()->get(),
-            'packages' => Package::active()->get(),
             'faqs' => Faq::active()->get(),
         ]);
     }

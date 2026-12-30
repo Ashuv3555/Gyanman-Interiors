@@ -6,6 +6,7 @@
 
 @php
     $footerConfig = \App\Models\SiteSetting::allGrouped()['footer'] ?? [];
+    $menuDesign = app(\App\Services\SettingsService::class)->menuDesign();
     $locations = [
         'header' => ['label' => 'Header Menu', 'items' => $headerNav],
         'footer_col_1' => ['label' => 'Footer Column 1 (Explore)', 'items' => $footerCol1],
@@ -17,6 +18,59 @@
 <form method="POST" action="{{ route('admin.settings.navigation.update') }}">
     @csrf
     @method('PUT')
+
+    <!-- Menu Design Settings -->
+    <div class="panel">
+        <div class="panel-header">
+            <h2 class="panel-title">Menu Design</h2>
+            <p class="panel-subtitle">Customize menu font, colors, and styling for Header & Footer</p>
+        </div>
+        <div class="form-row cols-2">
+            <div class="form-field">
+                <label>Menu Font Family</label>
+                <select name="menu[font_family]" style="width:100%;padding:0.5rem;border:1px solid var(--admin-border);border-radius:6px">
+                    <option value="Plus Jakarta Sans" {{ $menuDesign['menu_font_family'] === 'Plus Jakarta Sans' ? 'selected' : '' }}>Plus Jakarta Sans</option>
+                    <option value="Playfair Display" {{ $menuDesign['menu_font_family'] === 'Playfair Display' ? 'selected' : '' }}>Playfair Display (Serif)</option>
+                    <option value="Inter" {{ $menuDesign['menu_font_family'] === 'Inter' ? 'selected' : '' }}>Inter</option>
+                    <option value="Georgia" {{ $menuDesign['menu_font_family'] === 'Georgia' ? 'selected' : '' }}>Georgia</option>
+                    <option value="Montserrat" {{ $menuDesign['menu_font_family'] === 'Montserrat' ? 'selected' : '' }}>Montserrat</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label>Menu Font Size</label>
+                <input type="text" name="menu[font_size]" value="{{ $menuDesign['menu_font_size'] }}" placeholder="e.g. 0.875rem" style="padding:0.5rem;border:1px solid var(--admin-border);border-radius:6px">
+            </div>
+        </div>
+        <div class="form-row cols-3">
+            <div class="form-field">
+                <label>Menu Text Color</label>
+                <input type="color" name="menu[text_color]" value="{{ $menuDesign['menu_text_color'] }}">
+            </div>
+            <div class="form-field">
+                <label>Menu Hover Color</label>
+                <input type="color" name="menu[hover_color]" value="{{ $menuDesign['menu_hover_color'] }}">
+            </div>
+            <div class="form-field">
+                <label>Menu Active Color</label>
+                <input type="color" name="menu[active_color]" value="{{ $menuDesign['menu_active_color'] }}">
+            </div>
+        </div>
+        <div class="form-row cols-2">
+            <div class="form-field">
+                <label>Menu Font Weight</label>
+                <select name="menu[font_weight]" style="width:100%;padding:0.5rem;border:1px solid var(--admin-border);border-radius:6px">
+                    <option value="400" {{ $menuDesign['menu_font_weight'] === '400' ? 'selected' : '' }}>400 Normal</option>
+                    <option value="500" {{ $menuDesign['menu_font_weight'] === '500' ? 'selected' : '' }}>500 Medium</option>
+                    <option value="600" {{ $menuDesign['menu_font_weight'] === '600' ? 'selected' : '' }}>600 Semi-bold</option>
+                    <option value="700" {{ $menuDesign['menu_font_weight'] === '700' ? 'selected' : '' }}>700 Bold</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label>Menu Background Color</label>
+                <input type="color" name="menu[bg_color]" value="{{ $menuDesign['menu_bg_color'] }}">
+            </div>
+        </div>
+    </div>
 
     @foreach($locations as $locKey => $loc)
         <div class="panel">
@@ -77,4 +131,28 @@ function addNavItem(locKey) {
     container.appendChild(row);
 }
 </script>
+<style>
+    .menu-design-preview {
+        background: #f8fafc;
+        border: 1px solid var(--admin-border);
+        border-radius: 8px;
+        padding: 1rem;
+        margin-top: 1rem;
+    }
+    .menu-preview-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 0.5rem;
+    }
+    .menu-preview-link {
+        padding: 0.5rem 1rem;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        text-decoration: none;
+        color: var(--ink);
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+</style>
 @endpush

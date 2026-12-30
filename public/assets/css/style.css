@@ -1853,3 +1853,20 @@ svg { display: block; }
   padding: 0; margin: -1px; overflow: hidden;
   clip: rect(0,0,0,0); white-space: nowrap; border: 0;
 }
+
+/* ---------- Menu Design ---------- */
+.site-nav {
+  background-color: var(--menu-bg-color, rgba(255,255,255,0.9)) !important;
+}
+.nav-menu a {
+  color: var(--menu-text-color, var(--ink)) !important;
+  font-family: var(--menu-font-family, var(--font-body)) !important;
+  font-size: var(--menu-font-size, 0.875rem) !important;
+  font-weight: var(--menu-font-weight, 500) !important;
+}
+.nav-menu a:hover {
+  color: var(--menu-hover-color, var(--burgundy)) !important;
+}
+.nav-menu a.active {
+  color: var(--menu-active-color, var(--burgundy)) !important;
+}
