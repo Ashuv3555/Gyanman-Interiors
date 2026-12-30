@@ -1,5 +1,5 @@
 @php
-    $payload = $section->payload ?? [];
+    $payload = $section?->payload ?? [];
     $styles = $payload['styles'] ?? [];
     $css = [];
 

@@ -15,7 +15,7 @@
         <a href="{{ route('admin.pages.index') }}" class="btn-admin btn-ghost-admin">Back to List</a>
     </div>
 
-    <form method="POST" action="{{ route('pages.sections.update', $section) }}">
+    <form method="POST" action="{{ route('admin.pages.sections.update', $section) }}">
         @csrf @method('PUT')
 
         <div class="form-row cols-2">

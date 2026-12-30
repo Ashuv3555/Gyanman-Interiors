@@ -1,10 +1,10 @@
 @php
-    $payload = $section->payload ?? [];
-    $title = $section->title ?? $payload['title'] ?? '';
-    $subtitle = $section->subtitle ?? $payload['subtitle'] ?? '';
+    $payload = $section?->payload ?? [];
+    $title = $section?->title ?? $payload['title'] ?? '';
+    $subtitle = $section?->subtitle ?? $payload['subtitle'] ?? '';
     $content = $payload['content'] ?? '';
     $styles = $payload['styles'] ?? [];
-    $isVisible = $section->is_visible ?? true;
+    $isVisible = $section?->is_visible ?? true;
 @endphp
 
 @if(!$isVisible)
