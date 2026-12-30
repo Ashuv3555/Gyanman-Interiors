@@ -134,6 +134,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'editor'])->group(fu
 
         // Page Builder — edit every page section (text, font, size, color)
         Route::get('pages', [PageBuilderController::class, 'index'])->name('pages.index');
+        Route::get('pages/sections/create', [PageBuilderController::class, 'create'])->name('pages.sections.create');
+        Route::post('pages/sections', [PageBuilderController::class, 'store'])->name('pages.sections.store');
         Route::get('pages/sections/{section}/edit', [PageBuilderController::class, 'edit'])->name('pages.sections.edit');
         Route::put('pages/sections/{section}', [PageBuilderController::class, 'update'])->name('pages.sections.update');
         Route::delete('pages/sections/{section}', [PageBuilderController::class, 'destroy'])->name('pages.sections.destroy');

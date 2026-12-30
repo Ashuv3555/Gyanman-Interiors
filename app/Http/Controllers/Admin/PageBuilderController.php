@@ -66,4 +66,36 @@ class PageBuilderController extends Controller
         $section->delete();
         return back()->with('success', 'Section deleted.');
     }
+
+    public function create(Request $request)
+    {
+        $page = Page::findOrFail($request->input('page_id'));
+        return view('admin.page-builder.create', compact('page'));
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'page_id' => ['required', 'exists:pages,id'],
+            'section_key' => ['required', 'string', 'max:80', 'unique:page_sections,section_key,NULL,id,page_id,' . $request->input('page_id')],
+            'section_type' => ['nullable', 'string', 'max:50'],
+            'title' => ['nullable', 'string', 'max:255'],
+            'subtitle' => ['nullable', 'string', 'max:255'],
+            'is_visible' => ['nullable', 'boolean'],
+            'sort_order' => ['nullable', 'integer'],
+        ]);
+
+        $section = PageSection::create([
+            'page_id' => $data['page_id'],
+            'section_key' => $data['section_key'],
+            'section_type' => $data['section_type'] ?? 'block',
+            'title' => $data['title'] ?? null,
+            'subtitle' => $data['subtitle'] ?? null,
+            'is_visible' => $request->boolean('is_visible', true),
+            'sort_order' => $data['sort_order'] ?? 0,
+            'payload_json' => json_encode([]),
+        ]);
+
+        return redirect()->route('admin.pages.index')->with('success', 'Section created successfully.');
+    }
 }
