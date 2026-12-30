@@ -73,6 +73,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'editor'])->group(fu
     Route::resource('services', ServiceController::class)->except(['show']);
     Route::post('services/{service}/duplicate', [ServiceController::class, 'duplicate'])->name('services.duplicate');
     Route::post('services/{service}/toggle-featured', [ServiceController::class, 'toggleFeatured'])->name('services.toggle-featured');
+    Route::post('services/reorder', [ServiceController::class, 'reorder'])->name('services.reorder');
 
     // Projects
     Route::resource('projects', ProjectController::class)->except(['show']);

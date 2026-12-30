@@ -67,6 +67,20 @@ class ServiceController extends Controller
         return back()->with('success', 'Featured status updated.');
     }
 
+    public function reorder(Request $request)
+    {
+        $request->validate([
+            'order' => ['required', 'array'],
+            'order.*' => ['required', 'integer', 'exists:services,id'],
+        ]);
+
+        foreach ($request->input('order') as $index => $id) {
+            Service::where('id', $id)->update(['sort_order' => $index + 1]);
+        }
+
+        return response()->json(['success' => true]);
+    }
+
     private function validateData(Request $request): array
     {
         $data = $request->validate([
